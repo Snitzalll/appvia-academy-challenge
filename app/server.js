@@ -4,7 +4,12 @@ const moment = require('moment');
 const path = require('path');
 
 // Local settings for this machine. See config.example.json.
-const config = require('./config.json');
+let config = {};
+try {
+  config = require('./config.json');
+} catch (err) {
+  // No local config.json — fall back to environment variables and defaults.
+}
 
 const PORT = process.env.PORT || config.port || 3000;
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || config.adminToken;
