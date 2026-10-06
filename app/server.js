@@ -47,8 +47,8 @@ app.get('/api/todos', (req, res) => {
 });
 
 app.post('/api/todos', (req, res) => {
-  if (!req.body.text) {
-    return res.status(400).json({ error: 'text is required' });
+  if (typeof req.body.text !== 'string' || req.body.text.trim() === '') {
+    return res.status(400).json({ error: 'text is required and must be a non-empty string' });
   }
   // Long text is cut to the limit rather than rejected: the old mobile
   // app relies on this.
@@ -74,6 +74,9 @@ app.put('/api/todos/:id', (req, res) => {
 
 app.delete('/api/todos/:id', (req, res) => {
   const index = todos.findIndex((t) => t.id === Number(req.params.id));
+  if (index === -1) {
+    return res.status(404).json({ error: 'Todo not found' });
+  }
   todos.splice(index, 1);
   res.status(204).end();
 });
@@ -87,6 +90,6 @@ app.post('/api/admin/reset', (req, res) => {
   res.json({ ok: true });
 });
 
-app.listen(3000, () => {
+app.listen(PORT, () => {
   console.log(`Taskboard running at http://localhost:${PORT}`);
 });
