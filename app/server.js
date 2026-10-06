@@ -17,7 +17,6 @@ const ADMIN_TOKEN = process.env.ADMIN_TOKEN || config.adminToken;
 // Settings the web UI reads when the page loads.
 const settings = {
   maxTextLength: config.maxTextLength || 200,
-  adminToken: ADMIN_TOKEN,
   version: require('./package.json').version
 };
 
@@ -69,7 +68,7 @@ app.put('/api/todos/:id', (req, res) => {
   if (!todo) {
     return res.status(404).json({ error: 'Todo not found' });
   }
-  todo.completed = !todo.complete;
+  todo.completed = !todo.completed;
   res.json(todo);
 });
 
